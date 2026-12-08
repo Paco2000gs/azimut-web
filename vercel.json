@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-live.xml",
+      "permanent": false
+    },
+    {
       "source": "/:path(.*)",
       "has": [
         {
@@ -420,6 +425,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/sitemap-live.xml",
+      "destination": "/api/sitemap"
+    },
     {
       "source": "/api/social/:path*",
       "destination": "/api/social?route=:path*"
