@@ -2,15 +2,29 @@
 <html lang="es">
 
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-5WRNRSBS');</script>
+  <!-- Google Tag Manager (deferred). GA4 (G-NFLF6WC335) is a tag inside this
+       container, so this is the only analytics loader on the page. gtm.js is
+       fetched after window load or on the first interaction, whichever comes
+       first, so it never competes with the hero image, fonts or app bundle.
+       Events pushed to dataLayer before that are queued and replayed by GTM. -->
+  <script>(function (w, d, l, i) {
+      w[l] = w[l] || [];
+      var loaded = false;
+      var events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        events.forEach(function (e) { w.removeEventListener(e, load, true); });
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var j = d.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + (l != 'dataLayer' ? '&l=' + l : '');
+        d.head.appendChild(j);
+      }
+      events.forEach(function (e) { w.addEventListener(e, load, { capture: true, passive: true, once: true }); });
+      if (d.readyState === 'complete') load();
+      else w.addEventListener('load', load, { once: true });
+    })(window, document, 'dataLayer', 'GTM-5WRNRSBS');</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +37,6 @@
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;600&display=swap" />
 
   <!-- No LCP preload here. This file is the template for every prerendered

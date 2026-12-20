@@ -24,6 +24,7 @@ import 'dotenv/config';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = resolve(__dirname, '..', 'dist');
 const PORT = 4173;
+const ANALYTICS_HOSTS = /^https?:\/\/([^/]+\.)?(googletagmanager\.com|google-analytics\.com|analytics\.google\.com)\//;
 
 // Static routes (always pre-rendered)
 const STATIC_ROUTES = [
@@ -339,6 +340,18 @@ async function prerender() {
     for (const route of uniqueRoutes) {
         try {
             const page = await browser.newPage();
+
+            // Analytics must not run here. Whatever GTM injects (gtm.js itself,
+            // the GA4 gtag.js it loads) would be serialized into the static HTML
+            // next to the loader in index.html, and every visitor would then
+            // download GTM twice and gtag.js on top. Block the requests so no
+            // tags fire, and strip the injected tags before saving (below).
+            await page.setRequestInterception(true);
+            page.on('request', req => {
+                if (ANALYTICS_HOSTS.test(req.url())) req.abort();
+                else req.continue();
+            });
+
             const url = `http://localhost:${PORT}${route}`;
             console.log(`Pre-rendering: ${route}`);
 
@@ -346,6 +359,15 @@ async function prerender() {
 
             // Wait for React Helmet to update the head
             await new Promise(r => setTimeout(r, 2000));
+
+            // The deferred GTM loader in index.html ran on window load and
+            // appended a <script src=gtm.js>. Only index.html's own loader may
+            // remain in the saved page.
+            await page.evaluate(() => {
+                document
+                    .querySelectorAll('script[src*="googletagmanager.com"], script[src*="google-analytics.com"]')
+                    .forEach(s => s.remove());
+            });
 
             // The whole dataset, not a per-route slice: the fields a route needs
             // are not obvious from its path (the home page reads posts, listing
