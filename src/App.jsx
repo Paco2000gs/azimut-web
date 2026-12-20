@@ -12,10 +12,7 @@ import GTMTracker from './components/GTMTracker';
 
 import Catalog from './pages/Catalog';
 import LandingPage from './pages/LandingPage';
-import PropertyDetail from './pages/PropertyDetail';
 import About from './pages/About';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Terms from './pages/Terms';
@@ -23,6 +20,9 @@ import NotFound from './pages/NotFound';
 import Shortlist from './pages/Shortlist';
 import BuyingGuide from './pages/BuyingGuide';
 import ExitIntentPopup from './components/ExitIntentPopup';
+// Blog and property detail are code-split too, but they are prerendered entry
+// points, so main.jsx preloads their chunk before the first render.
+import { Blog, BlogPost, PropertyDetail } from './routeChunks';
 
 // Split out of the public bundle: none of these are reachable from a visitor's
 // first paint, and together they carry the heaviest markup and CSS in the app.
