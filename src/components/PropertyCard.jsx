@@ -9,7 +9,11 @@ import '../styles/PropertyCard.css';
 const PropertyCard = ({ property }) => {
     const propertyPath = generatePropertyPath(property);
     const imgUrl = property.image || property.property_media?.find(m => m.type === 'image')?.url || '';
-    const altText = `${property.type} in ${property.city} — ${property.bedrooms} bed, ${Number(property.area).toLocaleString()} m²`;
+    const specs = [
+        property.bedrooms > 0 && `${property.bedrooms} bed`,
+        property.area > 0 && `${Number(property.area).toLocaleString()} m²`,
+    ].filter(Boolean).join(', ');
+    const altText = `${property.type} in ${property.city}${specs ? ` — ${specs}` : ''}`;
 
     return (
         <Link to={propertyPath} className="property-card">
@@ -36,18 +40,24 @@ const PropertyCard = ({ property }) => {
                     <span>{property.location}</span>
                 </div>
                 <div className="card-features">
-                    <div className="feature">
-                        <Bed size={16} />
-                        <span>{property.bedrooms}</span>
-                    </div>
-                    <div className="feature">
-                        <Bath size={16} />
-                        <span>{property.bathrooms}</span>
-                    </div>
-                    <div className="feature">
-                        <Maximize size={16} />
-                        <span>{Number(property.area).toLocaleString()} m²</span>
-                    </div>
+                    {property.bedrooms > 0 && (
+                        <div className="feature">
+                            <Bed size={16} />
+                            <span>{property.bedrooms}</span>
+                        </div>
+                    )}
+                    {property.bathrooms > 0 && (
+                        <div className="feature">
+                            <Bath size={16} />
+                            <span>{property.bathrooms}</span>
+                        </div>
+                    )}
+                    {property.area > 0 && (
+                        <div className="feature">
+                            <Maximize size={16} />
+                            <span>{Number(property.area).toLocaleString()} m²</span>
+                        </div>
+                    )}
                 </div>
             </div>
         </Link>
