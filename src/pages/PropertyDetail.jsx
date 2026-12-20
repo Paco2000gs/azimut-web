@@ -746,6 +746,10 @@ const PropertyDetail = () => {
                                         <img
                                             src={getOptimizedImageUrl(related.image, { width: 400, height: 260, resize: 'cover' })}
                                             alt={related.title}
+                                            width="400"
+                                            height="260"
+                                            loading="lazy"
+                                            decoding="async"
                                             style={{ width: '100%', height: '200px', objectFit: 'cover' }}
                                         />
                                         <div style={{ padding: '1.25rem' }}>

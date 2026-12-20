@@ -369,6 +369,11 @@ const LandingPage = ({ slug, lang = 'en' }) => {
             <section className="hero">
                 <picture className="hero-media">
                     <source
+                        type="image/avif"
+                        srcSet="/media/hero-estate-960.avif 960w, /media/hero-estate-1440.avif 1440w, /media/hero-estate-1920.avif 1920w"
+                        sizes="100vw"
+                    />
+                    <source
                         type="image/webp"
                         srcSet="/media/hero-estate-960.webp 960w, /media/hero-estate-1440.webp 1440w, /media/hero-estate-1920.webp 1920w"
                         sizes="100vw"
