@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useProperties } from '../context/PropertiesContext';
 import SEO from '../components/SEO';
+import { isPropertySold } from '../constants/soldProperties';
 import { MapPin, Bed, Bath, Maximize, Home, Check, ArrowLeft, Mail, Grid, FileText, X } from 'lucide-react';
 import '../styles/Home.css'; // Reusing global styles
 import '../styles/PropertyDetail.css'; // New responsive styles
@@ -253,6 +254,23 @@ const PropertyDetail = () => {
                 <h2>Inmueble no encontrado</h2>
                 <Link to="/venta" className="btn">Volver al catálogo</Link>
             </div>
+        );
+    }
+
+    if (isPropertySold(property.id)) {
+        return (
+            <section className="container" style={{ padding: '4rem 1rem' }}>
+                <SEO
+                    title="Villa vendida en Sotogrande Alto"
+                    description="Esta villa en Sotogrande Alto ha sido vendida y ya no está disponible."
+                    url={generatePropertyPath(property)}
+                    lang="es"
+                />
+                <h1>Villa en Sotogrande Alto</h1>
+                <p><strong>Vendida</strong> <span lang="en">/ Sold</span></p>
+                <p>Esta propiedad ya no está disponible.</p>
+                <Link to="/venta" className="btn">Ver propiedades disponibles</Link>
+            </section>
         );
     }
 
