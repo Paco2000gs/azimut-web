@@ -343,13 +343,15 @@ const PropertyDetail = () => {
                 "longitude": lng
             }
         }),
-        "numberOfBedrooms": property.bedrooms,
-        "numberOfBathroomsTotal": property.bathrooms,
-        "floorSize": {
-            "@type": "QuantitativeValue",
-            "value": property.area,
-            "unitCode": "MTK"
-        },
+        ...(property.bedrooms > 0 && { "numberOfBedrooms": property.bedrooms }),
+        ...(property.bathrooms > 0 && { "numberOfBathroomsTotal": property.bathrooms }),
+        ...(property.area > 0 && {
+            "floorSize": {
+                "@type": "QuantitativeValue",
+                "value": property.area,
+                "unitCode": "MTK"
+            }
+        }),
         ...(property.plot > 0 && {
             "lotSize": {
                 "@type": "QuantitativeValue",
@@ -395,12 +397,28 @@ const PropertyDetail = () => {
     };
 
     // FAQPage schema for property-specific questions
+    const joinList = (items) => items.length > 2
+        ? `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`
+        : items.join(' y ');
+    const roomsAndArea = [
+        property.bedrooms > 0 && `${property.bedrooms} dormitorios`,
+        property.bathrooms > 0 && `${property.bathrooms} baños`,
+        property.area > 0 && `${Number(property.area).toLocaleString()} m² construidos`,
+    ].filter(Boolean);
+    const offersSentence = roomsAndArea.length > 0
+        ? ` Esta ${property.type?.toLowerCase()} en ${property.city}, ${property.province} ofrece ${joinList(roomsAndArea)}.`
+        : '';
+    const describeSpecs = (subject) => roomsAndArea.length > 0
+        ? `${subject} ofrece ${joinList(roomsAndArea)}${plotDisplay ? ` en ${plotDisplay}` : ''}.`
+        : plotDisplay
+            ? `${subject} tiene ${plotDisplay} en ${property.city}, ${property.province}.`
+            : `${subject} se encuentra en ${property.city}, ${property.province}.`;
     const propertyFaqs = [
         {
             q: `¿Cuál es el precio de ${property.title} en ${property.city}?`,
             a: property.price_on_demand
                 ? `El precio de ${property.title} se consulta directamente. Contacte con Azimut Property para una consulta privada.`
-                : `${property.title} tiene un precio de €${property.price?.toLocaleString()}. Esta ${property.type?.toLowerCase()} en ${property.city}, ${property.province} ofrece ${property.bedrooms} dormitorios, ${property.bathrooms} baños y ${Number(property.area).toLocaleString()} m² construidos.`
+                : `${property.title} tiene un precio de €${property.price?.toLocaleString()}.${offersSentence}`
         },
         {
             q: `¿Dónde se encuentra ${property.title}?`,
@@ -409,8 +427,8 @@ const PropertyDetail = () => {
         {
             q: `¿Qué características tiene ${property.title}?`,
             a: property.features && property.features.length > 0
-                ? `Características de ${property.title}: ${property.features.join(', ')}. El inmueble tiene ${property.bedrooms} dormitorios, ${property.bathrooms} baños, ${Number(property.area).toLocaleString()} m² construidos${plotDisplay ? ` y ${plotDisplay}` : ''}.`
-                : `${property.title} ofrece ${property.bedrooms} dormitorios, ${property.bathrooms} baños y ${Number(property.area).toLocaleString()} m² construidos${plotDisplay ? ` en ${plotDisplay}` : ''}.`
+                ? `Características de ${property.title}: ${property.features.join(', ')}. ${describeSpecs('El inmueble')}`
+                : describeSpecs(property.title)
         },
         {
             q: `¿Puede un extranjero comprar un inmueble en ${property.city}, España?`,
@@ -439,7 +457,7 @@ const PropertyDetail = () => {
                 title={propertySeoTitle(property, properties)}
                 description={propertySeoDescription(property)}
                 image={getOptimizedImageUrl(displayImages[0]?.url, { raw: true })}
-                imageDimensions={{ width: 1200, height: 630 }}
+                imageAlt={`${property.title} — ${property.city}`}
                 url={canonicalPropertyPath}
                 type="article"
                 lang="es"
@@ -577,27 +595,33 @@ const PropertyDetail = () => {
 
                         {/* Specs Bar */}
                         <div className="specs-bar">
-                            <div className="spec-item">
-                                <Bed size={24} color="var(--ink-500)" />
-                                <div>
-                                    <span className="spec-value">{property.bedrooms}</span>
-                                    <span className="spec-label">Dormitorios</span>
+                            {property.bedrooms > 0 && (
+                                <div className="spec-item">
+                                    <Bed size={24} color="var(--ink-500)" />
+                                    <div>
+                                        <span className="spec-value">{property.bedrooms}</span>
+                                        <span className="spec-label">Dormitorios</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="spec-item">
-                                <Bath size={24} color="var(--ink-500)" />
-                                <div>
-                                    <span className="spec-value">{property.bathrooms}</span>
-                                    <span className="spec-label">Baños</span>
+                            )}
+                            {property.bathrooms > 0 && (
+                                <div className="spec-item">
+                                    <Bath size={24} color="var(--ink-500)" />
+                                    <div>
+                                        <span className="spec-value">{property.bathrooms}</span>
+                                        <span className="spec-label">Baños</span>
+                                    </div>
                                 </div>
-                            </div>
-                            <div className="spec-item">
-                                <Maximize size={24} color="var(--ink-500)" />
-                                <div>
-                                    <span className="spec-value">{Number(property.area).toLocaleString()} m²</span>
-                                    <span className="spec-label">Construidos</span>
+                            )}
+                            {property.area > 0 && (
+                                <div className="spec-item">
+                                    <Maximize size={24} color="var(--ink-500)" />
+                                    <div>
+                                        <span className="spec-value">{Number(property.area).toLocaleString()} m²</span>
+                                        <span className="spec-label">Construidos</span>
+                                    </div>
                                 </div>
-                            </div>
+                            )}
                             {property.plot > 0 && (
                                 <div className="spec-item">
                                     <Home size={24} color="var(--ink-500)" />
@@ -775,6 +799,10 @@ const PropertyDetail = () => {
                                         <img
                                             src={getOptimizedImageUrl(related.image, { width: 400, height: 260, resize: 'cover' })}
                                             alt={related.title}
+                                            width="400"
+                                            height="260"
+                                            loading="lazy"
+                                            decoding="async"
                                             style={{ width: '100%', height: '200px', objectFit: 'cover' }}
                                         />
                                         <div style={{ padding: '1.25rem' }}>

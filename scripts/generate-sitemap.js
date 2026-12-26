@@ -2,20 +2,21 @@
 import { createClient } from '@supabase/supabase-js';
 import fs from 'fs';
 import path from 'path';
-import 'dotenv/config';
-import { generatePropertyPath } from '../src/utils/slugify.js';
+import { pathToFileURL } from 'node:url';
+import { generateBlogSlug, generatePropertyPath } from '../src/utils/slugify.js';
 
-const supabaseUrl = process.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseAnonKey) {
-    console.warn('⚠️ Missing Supabase Env Vars. Sitemap generation might be incomplete or fail if dependent on DB.');
-    // We don't exit hard because if this runs in an env without vars but doesn't need them critically (e.g. testing), we don't want to break build. 
-    // BUT for sitemap we need DB. So we should log and maybe skip dynamic parts or exit.
-    // Allow continuing but log error
+export function createPublicSitemapClient(environment = process.env) {
+    const url = environment.VITE_SUPABASE_URL;
+    const anonKey = environment.VITE_SUPABASE_ANON_KEY;
+    return url && anonKey ? createClient(url, anonKey) : null;
 }
 
-const supabase = (supabaseUrl && supabaseAnonKey) ? createClient(supabaseUrl, supabaseAnonKey) : null;
+const landingPairs = [
+    ['/villas-marbella', '/es/villas-de-lujo-marbella'],
+    ['/mansions-sotogrande', '/es/mansiones-sotogrande'],
+    ['/equestrian-estates-jimena-de-la-frontera', '/es/fincas-ecuestres-jimena-de-la-frontera'],
+    ['/olive-estates-sevilla', '/es/haciendas-y-olivares-sevilla'],
+];
 
 const normalize = (str) => {
     return str
@@ -35,8 +36,8 @@ const normalize = (str) => {
 // advertised in the sitemap.
 const MIN_CITY_LISTINGS = 3;
 
-async function generateSitemap() {
-    console.log('Generating sitemap...');
+export async function buildSitemap(supabase, { strict = false } = {}) {
+    if (!supabase && strict) throw new Error('Public sitemap data source is unavailable');
     const baseUrl = 'https://www.azimutproperty.com';
 
     // Province landing pages skip the city threshold: they are indexed, they carry
@@ -79,17 +80,17 @@ async function generateSitemap() {
     ];
 
     let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`;
 
-    // Add static routes (no changefreq/priority — Google ignores both)
-    const today = new Date().toISOString().split('T')[0];
-    staticRoutes.forEach(route => {
+    for (const route of staticRoutes) {
+        const pair = landingPairs.find(paths => paths.includes(route));
+        const links = pair ? [['en', pair[0]], ['es', pair[1]], ['x-default', pair[0]]] : [];
         sitemap += `
   <url>
-    <loc>${baseUrl}${route}</loc>
-    <lastmod>${today}</lastmod>
+    <loc>${baseUrl}${route}</loc>${links.map(([language, url]) => `
+    <xhtml:link rel="alternate" hreflang="${language}" href="${baseUrl}${url}" />`).join('')}
   </url>`;
-    });
+    }
 
     // Provinces are emitted on their own at the end, so the threshold below must
     // never apply to them and they must never be emitted a second time.
@@ -161,13 +162,13 @@ async function generateSitemap() {
                     sitemap += `
   <url>
     <loc>${baseUrl}/venta/${parentSlug}/${typeSlug}</loc>
-    <lastmod>${today}</lastmod>
   </url>`;
                     siloCount++;
                 });
             });
             console.log(`Added ${siloCount} city+type silo pages to sitemap (multi-type parents only).`);
         } catch (err) {
+            if (strict) throw err;
             console.error('Error fetching properties for sitemap:', err);
         }
 
@@ -188,7 +189,6 @@ async function generateSitemap() {
                 sitemap += `
   <url>
     <loc>${baseUrl}/venta/${citySlug}</loc>
-    <lastmod>${today}</lastmod>
   </url>`;
             });
 
@@ -209,8 +209,7 @@ async function generateSitemap() {
             console.log(`Found ${posts.length} blog posts.`);
 
             posts.forEach(post => {
-                const titleSlug = normalize(post.title || 'post');
-                const slug = `${titleSlug}-${post.id}`;
+                const slug = generateBlogSlug(post);
 
                 sitemap += `
   <url>
@@ -219,6 +218,7 @@ async function generateSitemap() {
   </url>`;
             });
         } catch (err) {
+            if (strict) throw err;
             console.error('Error fetching blog posts for sitemap:', err);
         }
     } else {
@@ -237,17 +237,19 @@ async function generateSitemap() {
         sitemap += `
   <url>
     <loc>${baseUrl}${route}</loc>
-    <lastmod>${today}</lastmod>
   </url>`;
     });
 
     sitemap += `
 </urlset>`;
 
-    // Ensure public dir exists (it should)
-    const outputPath = path.resolve('public', 'sitemap.xml');
-    fs.writeFileSync(outputPath, sitemap);
-    console.log(`✅ Sitemap generated at ${outputPath}`);
+    return sitemap;
 }
 
-generateSitemap();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+    await import('dotenv/config');
+    const sitemap = await buildSitemap(createPublicSitemapClient());
+    const outputPath = path.resolve('public', 'sitemap.xml');
+    fs.writeFileSync(outputPath, sitemap);
+    console.log(`Sitemap generated at ${outputPath}`);
+}

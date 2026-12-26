@@ -109,18 +109,24 @@ const DossierView = () => {
                                 {property.price_on_demand ? "On Demand" : `€${property.price?.toLocaleString()}`}
                             </span>
                         </div>
-                        <div className="spec-item">
-                            <Bed size={20} />
-                            <span className="spec-value">{property.bedrooms} Bedrooms</span>
-                        </div>
-                        <div className="spec-item">
-                            <Bath size={20} />
-                            <span className="spec-value">{property.bathrooms} Bathrooms</span>
-                        </div>
-                        <div className="spec-item">
-                            <Maximize size={20} />
-                            <span className="spec-value">{property.area} m²</span>
-                        </div>
+                        {property.bedrooms > 0 && (
+                            <div className="spec-item">
+                                <Bed size={20} />
+                                <span className="spec-value">{property.bedrooms} Bedrooms</span>
+                            </div>
+                        )}
+                        {property.bathrooms > 0 && (
+                            <div className="spec-item">
+                                <Bath size={20} />
+                                <span className="spec-value">{property.bathrooms} Bathrooms</span>
+                            </div>
+                        )}
+                        {property.area > 0 && (
+                            <div className="spec-item">
+                                <Maximize size={20} />
+                                <span className="spec-value">{property.area} m²</span>
+                            </div>
+                        )}
                         {property.plot > 0 && (
                             <div className="spec-item">
                                 <span className="spec-label">Plot</span>
