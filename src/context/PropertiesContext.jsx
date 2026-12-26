@@ -2,6 +2,7 @@ import React, { createContext, useState, useEffect, useContext } from 'react';
 import { supabase } from '../utils/supabaseClient';
 import { readPrerenderedData } from '../utils/prerenderedData';
 import { deleteFile } from '../utils/storage';
+import { availableProperties } from '../constants/soldProperties';
 
 const PropertiesContext = createContext();
 
@@ -168,7 +169,8 @@ export const PropertiesProvider = ({ children }) => {
 
     return (
         <PropertiesContext.Provider value={{
-            properties,
+            properties: availableProperties(properties),
+            allProperties: properties,
             loading,
             error,
             addProperty,

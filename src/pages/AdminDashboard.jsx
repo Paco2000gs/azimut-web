@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useLeads } from '../context/LeadsContext';
 import { useProperties } from '../context/PropertiesContext';
+import { isPropertySold } from '../constants/soldProperties';
 import { useBlog } from '../context/BlogContext';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -37,7 +38,7 @@ const AdminDashboard = () => {
         fetchLeads();
     }, []);
 
-    const { properties, addProperty, deleteProperty, addPropertyMedia, updateProperty, getPropertyMedia, deletePropertyMedia } = useProperties();
+    const { allProperties: properties, addProperty, deleteProperty, addPropertyMedia, updateProperty, getPropertyMedia, deletePropertyMedia } = useProperties();
     const { posts, addPost, updatePost, deletePost } = useBlog();
     const { logout } = useAuth();
     const navigate = useNavigate();
@@ -1088,7 +1089,7 @@ const AdminDashboard = () => {
                                                         <div style={{ width: '60px', height: '40px', background: '#e2e8f0', borderRadius: '4px' }}></div>
                                                     )}
                                                 </td>
-                                                <td className="lead-name">{property.title}</td>
+                                                <td className="lead-name">{property.title}{isPropertySold(property.id) && <strong> · Vendida</strong>}</td>
                                                 <td>
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.9rem', color: '#64748b' }}>
                                                         <MapPin size={14} /> {property.city}, {property.province}

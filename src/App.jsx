@@ -19,7 +19,6 @@ import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
 import Shortlist from './pages/Shortlist';
 import BuyingGuide from './pages/BuyingGuide';
-import ExitIntentPopup from './components/ExitIntentPopup';
 // Blog and property detail are code-split too, but they are prerendered entry
 // points, so main.jsx preloads their chunk before the first render.
 import { Blog, BlogPost, PropertyDetail } from './routeChunks';
@@ -63,7 +62,6 @@ function App() {
           <LeadsProvider>
             <ShortlistProvider>
             <GTMTracker />
-            <ExitIntentPopup />
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 {/* Public Routes */}
