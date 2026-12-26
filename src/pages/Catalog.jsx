@@ -33,6 +33,16 @@ const TYPE_SEO = {
 
 const listingsPhrase = (count) => (count === 1 ? '1 inmueble seleccionado' : `${count} inmuebles seleccionados`);
 
+// Google ranks /venta/sevilla/finca at 8-12 for "cortijo(s) en venta (en)
+// sevilla" but its "Fincas Rústicas" snippet drew a 3-5 % CTR (Search Console,
+// Dec 2026). This snippet names what those searches ask for.
+const SNIPPET_OVERRIDES = {
+    'sevilla/finca': (count, fromPrice) => ({
+        title: `Cortijos y Fincas en Venta en Sevilla${BRAND}`,
+        description: `Cortijos, haciendas y fincas en venta en Sevilla: ${listingsPhrase(count)}${fromPrice ? `, desde ${fromPrice.toLocaleString('es-ES')} €` : ''}. Vea fotos y superficie, y pida el dossier por email.`,
+    }),
+};
+
 /**
  * Title, description and H1 for /venta/{location}/{type}. These pages used to
  * repeat their parent's metadata word for word: /venta/sevilla/finca shipped
@@ -247,11 +257,19 @@ const Catalog = () => {
         })
         : null;
     const areaTypeSlug = areaType ? slugifyCity(areaType) : '';
-    const typeCount = areaTypeSlug
+    const typeListings = areaTypeSlug
         ? properties.filter(p => slugifyCity((isProvincePage ? p.province : p.city) || '') === locationSlug
-            && slugifyCity(p.type || '') === areaTypeSlug).length
-        : 0;
-    const typeSeo = areaTypeSlug && placeName ? typeSeoFor(areaTypeSlug, placeName, typeCount, isProvincePage) : null;
+            && slugifyCity(p.type || '') === areaTypeSlug)
+        : [];
+    const typeCount = typeListings.length;
+    const publicPrices = typeListings.filter(p => !p.price_on_demand && p.price > 0).map(p => Number(p.price));
+    const snippetOverride = typeCount > 0 ? SNIPPET_OVERRIDES[`${locationSlug}/${areaTypeSlug}`] : null;
+    const typeSeo = areaTypeSlug && placeName
+        ? {
+            ...typeSeoFor(areaTypeSlug, placeName, typeCount, isProvincePage),
+            ...snippetOverride?.(typeCount, publicPrices.length ? Math.min(...publicPrices) : 0),
+        }
+        : null;
     // Articles about this location: posts whose title or excerpt names it or,
     // for a province, one of its towns that holds a listing. Compared as slugs
     // ("Medina Sidonia" in a title matches the town "Medina-Sidonia").
