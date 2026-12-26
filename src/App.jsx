@@ -22,7 +22,6 @@ import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
 import Shortlist from './pages/Shortlist';
 import BuyingGuide from './pages/BuyingGuide';
-import ExitIntentPopup from './components/ExitIntentPopup';
 
 // Split out of the public bundle: none of these are reachable from a visitor's
 // first paint, and together they carry the heaviest markup and CSS in the app.
@@ -63,7 +62,6 @@ function App() {
           <LeadsProvider>
             <ShortlistProvider>
             <GTMTracker />
-            <ExitIntentPopup />
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 {/* Public Routes */}
