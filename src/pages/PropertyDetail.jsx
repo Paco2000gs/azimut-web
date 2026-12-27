@@ -1,3 +1,6 @@
+import { publicEstate, estatePhotos, absolutePhoto } from '../utils/estatePhotos';
+import guides from '../components/editorial.json';
+import { Editorial } from '../components/Editorial';
 import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -100,7 +103,7 @@ const PropertyDetail = () => {
     // `properties` is taken here rather than by calling useProperties() again down
     // in the JSX: that second call sits after an early return, so the hook count
     // differed between renders.
-    const { properties, getPropertyById, getPropertyMedia, loading: contextLoading } = useProperties();
+    const { properties, getPropertyById, getPropertyMedia, loading: contextLoading, error: catalogError } = useProperties();
 
     // Resolved before the first render, not inside the effect. Returning a
     // spinner first meant react-helmet-async's opening flush declared no tags,
@@ -114,10 +117,11 @@ const PropertyDetail = () => {
         isNaN(parseInt(urlParam, 10)) ? extractIdFromSlug(urlParam) : urlParam
     ) || null;
 
-    const [property, setProperty] = useState(initialProperty);
+    const [property, setProperty] = useState(() => publicEstate(initialProperty));
     const [media, setMedia] = useState({ images: [], plans: [], videos: [] });
     const [loading, setLoading] = useState(!initialProperty);
-    const [activeImage, setActiveImage] = useState(0);
+    const [selectedPhoto, selectPhoto] = useState(null);
+    const [failedPhotos, setFailedPhotos] = useState([]);
     const [showLightbox, setShowLightbox] = useState(false);
 
     // The enquiry form sits in the right column on desktop and below the whole
@@ -193,7 +197,7 @@ const PropertyDetail = () => {
             }
 
             // 1. Get Property Basic Info
-            const prop = getPropertyById(propertyId);
+            const prop = publicEstate(getPropertyById(propertyId));
             if (prop) {
                 setProperty(prop);
 
@@ -247,6 +251,16 @@ const PropertyDetail = () => {
     //
     // Nothing is lost by dropping it: a URL that never existed never reaches React,
     // because vercel.json's rewrites are scoped and the edge answers a real 404 first.
+    if (!property && catalogError && guides[pathname]) {
+        const fallback = guides[pathname];
+        return <main className="container">
+            <SEO title={fallback.title} description={fallback.desc} url={pathname} lang="es" />
+            <h1>{fallback.h1}</h1><p>{fallback.lead}</p>
+            <p role="status">No se han podido actualizar los datos de la ficha. Confirma la disponibilidad antes de organizar una visita.</p>
+            <button type="button" onClick={() => window.location.reload()}>Volver a cargar</button>
+            <Link to="/contact">Consultar disponibilidad</Link>
+        </main>;
+    }
     if (!property) {
         return (
             <div className="container" style={{ padding: '4rem', textAlign: 'center' }}>
@@ -275,7 +289,12 @@ const PropertyDetail = () => {
     }
 
     const { images } = media;
-    const displayImages = images.length > 0 ? images : [{ url: property.image || '/media/placeholder.svg', id: 'placeholder' }];
+    const local = estatePhotos(property);
+    const remote = images.filter(img => !failedPhotos.includes(img.url) && !local.includes(img.url) && !(property.id === 8 &&
+        ['ele1f01cu5.jpg', 'tlu269ikf6p.jpg', '9wvy58hm85h.jpg', '0v0r8kqrg5g.jpg'].includes(img.url?.split('?')[0].split('/').pop())));
+    const displayImages = local.length
+        ? [...local.map(url => ({ url, id: url, type: 'image' })), ...remote]
+        : images.length > 0 ? images : [{ url: property.image || '/media/placeholder.svg', id: 'placeholder' }];
 
     // Lead with what the photo shows, then say which property it belongs to.
     // Photos with no usable file name keep the numbered form so the alt is
@@ -308,13 +327,13 @@ const PropertyDetail = () => {
     // Schema.org Structured Data - RealEstateListing
     const canonicalSlug = generatePropertySlug(property);
     const canonicalPropertyPath = generatePropertyPath(property);
+    const guide = guides[canonicalPropertyPath];
     const canonicalUrl = `https://www.azimutproperty.com${canonicalPropertyPath}`;
 
+    const activeImage = Math.max(0, displayImages.findIndex(img => img.url === selectedPhoto));
     const imageObjects = displayImages.map((img, idx) => ({
         "@type": "ImageObject",
-        "url": getOptimizedImageUrl(img.url, { raw: true }),
-        "width": 1200,
-        "height": 800,
+        "url": absolutePhoto(img.url),
         "caption": imageAlt(img, idx)
     }));
 
@@ -454,9 +473,9 @@ const PropertyDetail = () => {
             {/* Spanish title and description built from the listing's own data
                 (see utils/propertySeo.js); the page is lang="es". */}
             <SEO
-                title={propertySeoTitle(property, properties)}
-                description={propertySeoDescription(property)}
-                image={getOptimizedImageUrl(displayImages[0]?.url, { raw: true })}
+                title={guide?.title || propertySeoTitle(property, properties)}
+                description={guide?.desc || propertySeoDescription(property)}
+                image={absolutePhoto(displayImages[0]?.url)}
                 imageAlt={`${property.title} — ${property.city}`}
                 url={canonicalPropertyPath}
                 type="article"
@@ -565,7 +584,7 @@ const PropertyDetail = () => {
                                 type="button"
                                 key={img.id}
                                 className="thumbnail-item"
-                                onClick={() => setActiveImage(idx)}
+                                onClick={() => selectPhoto(img.url)}
                                 aria-current={activeImage === idx ? 'true' : undefined}
                                 style={{
                                     opacity: activeImage === idx ? 1 : 0.6,
@@ -574,6 +593,9 @@ const PropertyDetail = () => {
                             >
                                 <img
                                     src={getOptimizedImageUrl(img.url, { width: 200, height: 150, resize: 'cover' })}
+                                    onError={local.length && !local.includes(img.url)
+                                        ? () => setFailedPhotos(previous => [...previous, img.url])
+                                        : undefined}
                                     alt={imageAlt(img, idx)}
                                     width={200}
                                     height={150}
@@ -591,7 +613,8 @@ const PropertyDetail = () => {
                             <MapPin size={16} /> {property.city}, {property.province}
                         </div>
 
-                        <h1 className="property-title">{property.title}</h1>
+                        <h1 className="property-title">{guide?.h1 || (property.id === 8 && local.length ? 'Los Hornillos · Finca de 154 ha en Jimena de la Frontera' : property.title)}</h1>
+                            {guide && <p>{guide.lead}</p>}
 
                         {/* Specs Bar */}
                         <div className="specs-bar">
@@ -642,7 +665,10 @@ const PropertyDetail = () => {
                         <div className="content-section">
                             <h2 className="section-title">Descripción</h2>
                             <div className="description-text">
-                                {renderDescription(property.description)}
+                                 {guide && <Editorial page={guide} form />}
+                            {renderDescription(property.description)}
+                            {canonicalPropertyPath === '/property/finca-olivenza-6' &&
+                                <Link to="/blog/a-hidden-gem-on-the-border-exclusivity-on-the-shores-of-the-alqueva-reservoir-2">Guía de compra a orillas de Alqueva (en inglés)</Link>}
                             </div>
                         </div>
 
@@ -737,7 +763,8 @@ const PropertyDetail = () => {
                     {/* RIGHT COLUMN: Contact Agent */}
                     <div className="property-sidebar-wrapper">
                         <div className="agent-card" style={{ padding: 0, border: 'none', boxShadow: 'none' }}>
-                            <PropertyInquiryForm propertyId={property.id} propertyTitle={property.title} />
+                            <span id="consulta-ficha" />
+                        <PropertyInquiryForm propertyId={property.id} propertyTitle={property.title} />
                         </div>
                         
                         {/* QUICK CONTACT BUTTONS */}
