@@ -27,7 +27,7 @@ const PropertyCardWide = ({ property, priority = false }) => {
                     fetchpriority={priority ? "high" : undefined}
                 />
                 <ShortlistButton property={property} />
-                <div className="card-overlay">
+                <div className="card-overlay" style={{ right: '4.25rem', gap: '0.4rem', flexWrap: 'wrap' }}>
                     <span className="card-type-badge">{property.type}</span>
                     <span className="card-price-badge">
                         {property.price_on_demand ? "Price On Demand" : `€${property.price.toLocaleString()}`}
@@ -37,15 +37,15 @@ const PropertyCardWide = ({ property, priority = false }) => {
 
             <div className="card-details-container">
                 <div className="card-header">
-                    <h3 className="card-title">{property.title}</h3>
+                    <h3 className="card-title">{property.id === 8 ? 'Los Hornillos · 154 ha' : propertyPath === '/property/finca-almonte-31' ? 'Dehesa con casa histórica en Almonte' : property.title}</h3>
                     <div className="card-location">
                         <MapPin size={16} />
-                        <span>{property.location}, {property.city}</span>
+                        <span>{property.id === 8 ? 'Jimena de la Frontera · Cádiz' : [property.location, property.city].filter(Boolean).join(', ')}</span>
                     </div>
                 </div>
 
                 <p className="card-excerpt">
-                    {property.description ? property.description.substring(0, 150) + '...' : 'Luxury property available for viewing. Contact us for more details.'}
+                    {propertyPath === '/property/finca-almonte-31' ? 'Dehesa de 598 hectáreas con casa histórica en el entorno de Doñana, Almonte.' : property.description ? property.description.substring(0, 150) + '...' : 'Luxury property available for viewing. Contact us for more details.'}
                 </p>
 
                 <div className="card-footer">

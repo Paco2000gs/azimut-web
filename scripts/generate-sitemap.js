@@ -179,7 +179,7 @@ async function generateSitemap() {
                 // Provinces are already emitted as static routes — never twice.
                 if (provinceSlugs.has(citySlug)) return;
 
-                if (count < MIN_CITY_LISTINGS) {
+                if (count < MIN_CITY_LISTINGS && !['gaucin','ronda','sotogrande','almonte'].includes(citySlug)) {
                     skipped.push(`${citySlug} (${count})`);
                     return;
                 }
