@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useProperties } from '../context/PropertiesContext';
+import { isPropertySold } from '../constants/soldProperties';
 import { MapPin, Bed, Bath, Maximize, Printer, Mail, Globe } from 'lucide-react'; // Import icons
 // import { getOptimizedImageUrl } from '../utils/imageOptimizer'; // Keep consistent if available
 import { CONTACT_EMAIL } from '../constants/contact';
@@ -51,6 +52,9 @@ const DossierView = () => {
 
     if (loading) return <div className="dossier-loading">Generating Dossier...</div>;
     if (!property) return <div className="dossier-error">Property not found</div>;
+    if (isPropertySold(property.id)) {
+        return <div className="dossier-error">Villa en Sotogrande Alto: vendida / sold.</div>;
+    }
 
 
 

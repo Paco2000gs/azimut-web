@@ -1,3 +1,6 @@
+import { publicEstate } from '../utils/estatePhotos';
+import guides from '../components/editorial.json';
+import { Editorial } from '../components/Editorial';
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -33,6 +36,16 @@ const TYPE_SEO = {
 
 const listingsPhrase = (count) => (count === 1 ? '1 inmueble seleccionado' : `${count} inmuebles seleccionados`);
 
+// Google ranks /venta/sevilla/finca at 8-12 for "cortijo(s) en venta (en)
+// sevilla" but its "Fincas Rústicas" snippet drew a 3-5 % CTR (Search Console,
+// Dec 2026). This snippet names what those searches ask for.
+const SNIPPET_OVERRIDES = {
+    'sevilla/finca': (count, fromPrice) => ({
+        title: `Cortijos y Fincas en Venta en Sevilla${BRAND}`,
+        description: `Cortijos, haciendas y fincas en venta en Sevilla: ${listingsPhrase(count)}${fromPrice ? `, desde ${fromPrice.toLocaleString('es-ES')} €` : ''}. Vea fotos y superficie, y pida el dossier por email.`,
+    }),
+};
+
 /**
  * Title, description and H1 for /venta/{location}/{type}. These pages used to
  * repeat their parent's metadata word for word: /venta/sevilla/finca shipped
@@ -65,7 +78,8 @@ const isSameCity = (a, b) => slugifyCity(a) === slugifyCity(b);
 const Catalog = () => {
     const { city: urlCity, area: urlArea } = useParams();
     const [searchParams] = useSearchParams();
-    const { properties, loading } = useProperties();
+    const { properties: inventory, loading } = useProperties();
+    const properties = useMemo(() => inventory.map(publicEstate), [inventory]);
     const { posts } = useBlog();
 
     // Helper to format URL slugs back to display names (e.g., "marbella" -> "Marbella")
@@ -247,11 +261,19 @@ const Catalog = () => {
         })
         : null;
     const areaTypeSlug = areaType ? slugifyCity(areaType) : '';
-    const typeCount = areaTypeSlug
+    const typeListings = areaTypeSlug
         ? properties.filter(p => slugifyCity((isProvincePage ? p.province : p.city) || '') === locationSlug
-            && slugifyCity(p.type || '') === areaTypeSlug).length
-        : 0;
-    const typeSeo = areaTypeSlug && placeName ? typeSeoFor(areaTypeSlug, placeName, typeCount, isProvincePage) : null;
+            && slugifyCity(p.type || '') === areaTypeSlug)
+        : [];
+    const typeCount = typeListings.length;
+    const publicPrices = typeListings.filter(p => !p.price_on_demand && p.price > 0).map(p => Number(p.price));
+    const snippetOverride = typeCount > 0 ? SNIPPET_OVERRIDES[`${locationSlug}/${areaTypeSlug}`] : null;
+    const typeSeo = areaTypeSlug && placeName
+        ? {
+            ...typeSeoFor(areaTypeSlug, placeName, typeCount, isProvincePage),
+            ...snippetOverride?.(typeCount, publicPrices.length ? Math.min(...publicPrices) : 0),
+        }
+        : null;
     // Articles about this location: posts whose title or excerpt names it or,
     // for a province, one of its towns that holds a listing. Compared as slugs
     // ("Medina Sidonia" in a title matches the town "Medina-Sidonia").
@@ -409,12 +431,17 @@ const Catalog = () => {
         };
     })();
 
+    const cover = canonicalPath === '/venta/jimena-de-la-frontera/finca'
+        ? (filteredProperties.find(item => item.id === 8) || filteredProperties[0])
+        : filteredProperties[0];
+    const guide = !isEmptyLocation && guides[urlArea ? '/venta/' + urlCity + '/' + urlArea : '/venta/' + urlCity];
     return (
         <div className="page catalog">
             <SEO
-                title={seoTitle}
-                description={seoDescription}
+                title={guide?.title || seoTitle}
+                description={guide?.desc || seoDescription}
                 url={canonicalPath}
+                image={guide && cover?.image?.startsWith('/inmuebles/') ? 'https://www.azimutproperty.com' + cover.image : undefined}
                 keywords={seoKeywords}
                 noindex={isEmptyLocation}
                 followLinks
@@ -431,10 +458,10 @@ const Catalog = () => {
             </Helmet>
 
             {/* Hero / Header Section */}
-            <div className="catalog-header">
+            <div className={guide && cover?.image?.startsWith('/inmuebles/') ? 'catalog-header has-estate-photo' : 'catalog-header'} style={guide && cover?.image?.startsWith('/inmuebles/') ? { backgroundImage: 'url(' + cover.image + ')' } : {}}>
                 <div className="container">
-                    <h1>{typeSeo ? typeSeo.h1 : provinceSeo ? provinceSeo.h1 : urlCity ? `Propiedades en Venta en ${placeName}` : city ? `Propiedades en Venta en ${city}` : 'Fincas, Cortijos y Villas de Lujo en Venta en Andalucía'}</h1>
-                    <p>{typeSeo ? typeSeo.hero : provinceSeo ? provinceSeo.hero : urlCity ? `Descubre propiedades exclusivas en ${placeName}` : city ? `Descubre propiedades exclusivas en ${city}` : 'Fincas rústicas, cortijos de olivar, haciendas históricas y villas seleccionadas una a una, con acceso a inmuebles que no se publican y acompañamiento en toda la compra.'}</p>
+                    <h1>{guide ? guide.h1 : typeSeo ? typeSeo.h1 : provinceSeo ? provinceSeo.h1 : urlCity ? `Propiedades en Venta en ${placeName}` : city ? `Propiedades en Venta en ${city}` : 'Fincas, Cortijos y Villas de Lujo en Venta en Andalucía'}</h1>
+                    <p>{guide ? guide.lead : typeSeo ? typeSeo.hero : provinceSeo ? provinceSeo.hero : urlCity ? `Descubre propiedades exclusivas en ${placeName}` : city ? `Descubre propiedades exclusivas en ${city}` : 'Fincas rústicas, cortijos de olivar, haciendas históricas y villas seleccionadas una a una, con acceso a inmuebles que no se publican y acompañamiento en toda la compra.'}</p>
                     {/* The catalogue's own way into the four provinces that carry
                         the search demand (/venta: CTR 1 %, position 37). */}
                     {!urlCity && (
@@ -569,7 +596,7 @@ const Catalog = () => {
                             {filteredProperties.map((property, index) => (
                                 <PropertyCardWide
                                     key={property.id}
-                                    property={property}
+                                    property={canonicalPath === '/venta/ronda' && guide && Number(property.id) === 7 ? { ...property, title: 'Villa con piscina en Ronda', description: guide.lead } : property}
                                     priority={index < 3}
                                 />
                             ))}
@@ -614,7 +641,7 @@ const Catalog = () => {
 
             <LeadMagnet />
 
-            {!loading && <LocationSEOContent city={city || urlCity} area={urlArea} />}
+            {!loading && (guide ? <Editorial page={guide} /> : <LocationSEOContent city={city || urlCity} area={urlArea} />)}
         </div>
     );
 };

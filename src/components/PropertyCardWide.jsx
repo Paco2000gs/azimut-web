@@ -32,7 +32,7 @@ const PropertyCardWide = ({ property, priority = false }) => {
                     fetchpriority={priority ? "high" : undefined}
                 />
                 <ShortlistButton property={property} />
-                <div className="card-overlay">
+                <div className="card-overlay" style={{ right: '4.25rem', gap: '0.4rem', flexWrap: 'wrap' }}>
                     <span className="card-type-badge">{property.type}</span>
                     <span className="card-price-badge">
                         {property.price_on_demand ? "Precio a consultar" : `€${property.price.toLocaleString()}`}
@@ -42,17 +42,17 @@ const PropertyCardWide = ({ property, priority = false }) => {
 
             <div className="card-details-container">
                 <div className="card-header">
-                    <h3 className="card-title">{property.title}</h3>
-                    {locationLine(property) && (
+                    <h3 className="card-title">{property.id === 8 ? 'Los Hornillos · 154 ha' : propertyPath === '/property/finca-almonte-31' ? 'Dehesa con casa histórica en Almonte' : property.title}</h3>
+                    {(property.id === 8 || locationLine(property)) && (
                         <div className="card-location">
                             <MapPin size={16} aria-hidden="true" />
-                            <span>{locationLine(property)}</span>
+                            <span>{property.id === 8 ? 'Jimena de la Frontera · Cádiz' : locationLine(property)}</span>
                         </div>
                     )}
                 </div>
 
                 <p className="card-excerpt">
-                    {property.description ? property.description.substring(0, 150) + '...' : 'Propiedad exclusiva disponible para visitar. Contáctenos para más información.'}
+                    {propertyPath === '/property/finca-almonte-31' ? 'Dehesa de 598 hectáreas con casa histórica en el entorno de Doñana, Almonte.' : property.description ? property.description.substring(0, 150) + '...' : 'Propiedad exclusiva disponible para visitar. Contáctenos para más información.'}
                 </p>
 
                 <div className="card-footer">

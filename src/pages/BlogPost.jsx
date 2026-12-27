@@ -1,3 +1,5 @@
+import guides from '../components/editorial.json';
+import { Editorial } from '../components/Editorial';
 import React, { useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -93,7 +95,10 @@ const BlogPost = () => {
         );
     }
 
-    const postLang = detectLang(`${post.title} ${post.excerpt || ''}`);
+    const guide = guides['/blog/' + generateBlogSlug(post)];
+    const heroImage = guide ? '/inmuebles/DE0666-1.jpg' : post.image;
+    const socialImage = guide ? 'https://www.azimutproperty.com' + heroImage : heroImage;
+    const postLang = guide ? 'en' : detectLang(`${post.title} ${post.excerpt || ''}`);
     const zonePages = ZONE_PAGES
         .filter(z => z.re.test(`${post.title} ${post.excerpt || ''} ${post.content || ''}`))
         .map(z => z[postLang] || z.es);
@@ -102,9 +107,9 @@ const BlogPost = () => {
     return (
         <div className="page blog-post-page">
             <SEO
-                title={post.title}
-                description={post.excerpt}
-                image={post.image}
+                title={guide?.title || post.title}
+                description={guide?.desc || post.excerpt}
+                image={socialImage}
                 url={`/blog/${generateBlogSlug(post)}`}
                 type="article"
                 lang={postLang}
@@ -114,8 +119,8 @@ const BlogPost = () => {
                     {JSON.stringify({
                         "@context": "https://schema.org",
                         "@type": "BlogPosting",
-                        "headline": post.title,
-                        "image": [post.image],
+                        "headline": guide?.h1 || post.title,
+                        "image": [socialImage],
                         "datePublished": post.published_at,
                         "dateModified": post.published_at,
                         "author": {
@@ -156,11 +161,11 @@ const BlogPost = () => {
             </Helmet>
 
             {/* Hero del artículo */}
-            <div className="blog-post-hero" style={{ backgroundImage: `url(${post.image || '/media/placeholder.svg'})` }}>
+            <div className="blog-post-hero" style={{ backgroundImage: `url(${heroImage || '/media/placeholder.svg'})` }}>
                 <div className="overlay"></div>
                 <div className="container">
                     <Link to="/blog" className="back-link"><ArrowLeft size={20} aria-hidden="true" /> {copy.back}</Link>
-                    <h1 lang={postLang}>{post.title}</h1>
+                    <h1 lang={postLang}>{guide?.h1 || post.title}</h1>
                     <div className="post-meta">
                         <span>
                             <Calendar size={16} aria-hidden="true" />{' '}
@@ -175,6 +180,7 @@ const BlogPost = () => {
 
             {/* Contenido del artículo — renderizado estructurado */}
             <article className="container blog-post-content">
+                {guide && <><p>{guide.lead}</p><Editorial page={guide} /></>}
                 <div
                     lang={postLang}
                     className="content-wrapper article-body"
