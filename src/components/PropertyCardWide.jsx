@@ -50,18 +50,24 @@ const PropertyCardWide = ({ property, priority = false }) => {
 
                 <div className="card-footer">
                     <div className="card-features">
-                        <div className="feature-item">
-                            <Bed size={18} />
-                            <span>{property.bedrooms} Bed</span>
-                        </div>
-                        <div className="feature-item">
-                            <Bath size={18} />
-                            <span>{property.bathrooms} Bath</span>
-                        </div>
-                        <div className="feature-item">
-                            <Maximize size={18} />
-                            <span>{Number(property.area).toLocaleString()} m²</span>
-                        </div>
+                        {property.bedrooms > 0 && (
+                            <div className="feature-item">
+                                <Bed size={18} />
+                                <span>{property.bedrooms} Bed</span>
+                            </div>
+                        )}
+                        {property.bathrooms > 0 && (
+                            <div className="feature-item">
+                                <Bath size={18} />
+                                <span>{property.bathrooms} Bath</span>
+                            </div>
+                        )}
+                        {property.area > 0 && (
+                            <div className="feature-item">
+                                <Maximize size={18} />
+                                <span>{Number(property.area).toLocaleString()} m²</span>
+                            </div>
+                        )}
                     </div>
 
                     <span className="view-details-btn">

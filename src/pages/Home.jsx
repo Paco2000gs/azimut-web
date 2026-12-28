@@ -100,11 +100,28 @@ const Home = () => {
                 <script type="application/ld+json">
                     {JSON.stringify(schemaData)}
                 </script>
+                {/* LCP preload for the home only (index.html is shared by every
+                    route). type="image/avif" makes browsers without AVIF skip it
+                    and take the WebP/JPEG source from the <picture> instead. The
+                    srcset and sizes must match the AVIF <source> below. */}
+                <link
+                    rel="preload"
+                    as="image"
+                    type="image/avif"
+                    imagesrcset="/media/hero-estate-960.avif 960w, /media/hero-estate-1440.avif 1440w, /media/hero-estate-1920.avif 1920w"
+                    imagesizes="100vw"
+                    fetchpriority="high"
+                />
             </Helmet>
 
             {/* Hero Section */}
             <section className="hero">
                 <picture className="hero-media">
+                    <source
+                        type="image/avif"
+                        srcSet="/media/hero-estate-960.avif 960w, /media/hero-estate-1440.avif 1440w, /media/hero-estate-1920.avif 1920w"
+                        sizes="100vw"
+                    />
                     <source
                         type="image/webp"
                         srcSet="/media/hero-estate-960.webp 960w, /media/hero-estate-1440.webp 1440w, /media/hero-estate-1920.webp 1920w"
@@ -180,16 +197,24 @@ const Home = () => {
                         </p>
                     </div>
                     <div className="authority-media">
+                        {/* Below the hero, so it stays lazy. sizes follows Home.css:
+                            capped at 400px up to 860px, about 500px in the
+                            two-column grid above that. */}
                         <picture>
                             <source
+                                type="image/avif"
+                                srcSet="/media/authority-polo-estate-480.avif 480w, /media/authority-polo-estate-768.avif 768w, /media/authority-polo-estate-1000.avif 1000w"
+                                sizes="(max-width: 860px) 400px, 500px"
+                            />
+                            <source
                                 type="image/webp"
-                                srcSet="/media/authority-polo-estate-560.webp 560w, /media/authority-polo-estate-1000.webp 1000w"
-                                sizes="(max-width: 768px) 100vw, 480px"
+                                srcSet="/media/authority-polo-estate-480.webp 480w, /media/authority-polo-estate-768.webp 768w, /media/authority-polo-estate-1000.webp 1000w"
+                                sizes="(max-width: 860px) 400px, 500px"
                             />
                             <img
                                 src="/media/authority-polo-estate-1000.jpg"
                                 srcSet="/media/authority-polo-estate-560.jpg 560w, /media/authority-polo-estate-1000.jpg 1000w"
-                                sizes="(max-width: 768px) 100vw, 480px"
+                                sizes="(max-width: 860px) 400px, 500px"
                                 alt="Campo de polo de la finca ecuestre de Jimena de la Frontera"
                                 width="1000"
                                 height="1250"
@@ -281,7 +306,7 @@ const Home = () => {
                                 >
                                     {post.image && (
                                         <div className="journal-card-media">
-                                            <img src={getOptimizedImageUrl(post.image, { width: 400 })} alt="" loading="lazy" decoding="async" />
+                                            <img src={getOptimizedImageUrl(post.image, { width: 400 })} alt="" width="400" height="267" loading="lazy" decoding="async" />
                                         </div>
                                     )}
                                     <div className="journal-card-body">

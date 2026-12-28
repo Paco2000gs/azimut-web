@@ -2,6 +2,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-live.xml",
+      "permanent": false
+    },
+    {
       "source": "/:path(.*)",
       "has": [
         {
@@ -354,6 +359,15 @@
       ]
     },
     {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/en/:path*",
       "headers": [
         {
@@ -393,7 +407,26 @@
       ]
     }
   ],
+  "functions": {
+    "api/social.js": {
+      "maxDuration": 300
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/social/cron",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/sitemap-live.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/api/social/:path*",
+      "destination": "/api/social?route=:path*"
+    },
     {
       "source": "/shortlist",
       "destination": "/index.html"

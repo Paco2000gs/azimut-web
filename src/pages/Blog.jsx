@@ -48,7 +48,7 @@ const Blog = () => {
                         {posts.map(post => (
                             <article key={post.id} className="blog-card">
                                 <div className="blog-image">
-                                    <img src={getOptimizedImageUrl(post.image, { width: 400 })} alt={post.title} loading="lazy" decoding="async" />
+                                    <img src={getOptimizedImageUrl(post.image, { width: 400 })} alt={post.title} width="400" height="225" loading="lazy" decoding="async" />
                                 </div>
                                 <div className="blog-content">
                                     <div className="blog-date">{new Date(post.published_at).toLocaleDateString()}</div>
