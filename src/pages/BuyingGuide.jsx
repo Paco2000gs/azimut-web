@@ -57,7 +57,7 @@ const BuyingGuide = () => {
                 name: '¿Puede un extranjero no residente comprar un inmueble en España?',
                 acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Sí. No existe ninguna restricción para que los extranjeros compren inmuebles en España, sean o no residentes. Necesita un número de identificación fiscal español (NIE) antes de que la compra pueda inscribirse.',
+                    text: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras. Necesita un número de identificación fiscal español (NIE) antes de que la compra pueda inscribirse.',
                 },
             },
             {
@@ -106,8 +106,7 @@ const BuyingGuide = () => {
                 <section className="guide-section">
                     <h2>La respuesta corta</h2>
                     <p>
-                        Un comprador extranjero, sea o no residente, puede adquirir inmuebles en
-                        España sin restricciones. Necesitará un número de identificación fiscal
+                        En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras. Necesitará un número de identificación fiscal
                         español, un abogado independiente y, aproximadamente, entre un diez y un
                         doce por ciento sobre el precio para cubrir impuestos y gastos. Desde la
                         oferta aceptada hasta la entrega de llaves suele haber de dos a tres meses.

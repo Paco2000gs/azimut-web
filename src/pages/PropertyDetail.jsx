@@ -433,7 +433,7 @@ const PropertyDetail = () => {
         },
         {
             q: `¿Puede un extranjero comprar un inmueble en ${property.city}, España?`,
-            a: `Sí, no existe ninguna restricción para que los compradores extranjeros adquieran inmuebles en ${property.city} ni en ninguna parte de España. Los ciudadanos de la UE y de fuera de la UE pueden comprar libremente. Azimut Property gestiona todo el proceso, incluida la solicitud del NIE, la due diligence y el cierre ante notario.`
+            a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.'
         }
     ];
 

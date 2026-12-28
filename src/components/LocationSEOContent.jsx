@@ -148,7 +148,7 @@ En Azimut Property somos especialistas en la búsqueda y adquisición de propied
                 { q: '¿Cuánto cuesta comprar un cortijo en Sevilla?', a: 'Los cortijos de campiña con 5-20 hectáreas de olivar oscilan entre 400.000€ y 2.000.000€. Las haciendas históricas rehabilitadas superan habitualmente el millón de euros. El precio por hectárea de olivar productivo en Sevilla está entre 12.000€ y 25.000€.' },
                 { q: '¿Es rentable una finca con olivar en Sevilla?', a: 'Sí. Una finca con olivar productivo genera ingresos por la venta de aceite de oliva virgen extra, con rentabilidades brutas del 3-5% sobre el valor del suelo. Las certificaciones ecológicas incrementan el precio de venta del AOVE hasta un 40% sobre el convencional.' },
                 { q: '¿Qué es una hacienda en Andalucía?', a: 'La hacienda es la tipología más completa de la propiedad rural andaluza. Incluye la casa principal (señorío), capilla, bodega, almacenes, viviendas de aperos y extensas tierras de cultivo. Muchas haciendas sevillanas están catalogadas como Bien de Interés Cultural.' },
-                { q: '¿Puede un extranjero comprar una finca en Sevilla?', a: 'Sí, sin restricciones. Los ciudadanos de la UE y extracomunitarios pueden comprar libremente propiedades rurales en España. Azimut Property gestiona el NIE, la due diligence urbanística y el cierre notarial para compradores internacionales.' },
+                { q: '¿Puede un extranjero comprar una finca en Sevilla?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' },
                 { q: '¿Qué es una finca orgánica en Andalucía?', a: 'Una finca orgánica o ecológica está certificada por el Comité Andaluz de Agricultura Ecológica (CAAE). Sus producciones —aceite, vino, cerdo ibérico— obtienen precios premium y acceso a mercados europeos de alto valor. La conversión a producción ecológica suele completarse en 2-3 años.' }
             ]
         },
@@ -240,7 +240,7 @@ En Azimut Property disponemos de una cartera exclusiva de fincas y propiedades r
                 { q: '¿Cuánto cuesta una finca en Jimena de la Frontera?', a: 'Las fincas en Jimena de la Frontera oscilan entre 500.000€ para propiedades de 10-20 hectáreas y más de 3.000.000€ para grandes fincas ecuestres con campo de polo e instalaciones profesionales. El precio por hectárea varía entre 5.000€ y 30.000€ según la ubicación y las infraestructuras.' },
                 { q: '¿Cuánto se tarda de Jimena de la Frontera a Sotogrande?', a: 'Jimena de la Frontera se encuentra a solo 25-30 minutos en coche de Sotogrande, lo que permite disfrutar de la privacidad rural con acceso rápido a los servicios de lujo, campos de golf y polo de la urbanización más exclusiva de Andalucía.' },
                 { q: '¿Es Jimena de la Frontera buena inversión para comprar finca?', a: 'Sí. Jimena ofrece precios por hectárea un 40-60% inferiores a zonas comparables de Málaga, con un entorno natural protegido por el Parque de los Alcornocales que garantiza la preservación del paisaje. La demanda creciente de compradores internacionales y la escasez de oferta proyectan una revalorización significativa.' },
-                { q: '¿Puede un extranjero comprar una finca en Jimena de la Frontera?', a: 'Sí, sin restricciones. Los compradores extranjeros, tanto de la UE como de terceros países, pueden adquirir libremente propiedades rurales en Jimena de la Frontera. Azimut Property gestiona el NIE, la due diligence urbanística y rural, y el cierre notarial para compradores internacionales.' }
+                { q: '¿Puede un extranjero comprar una finca en Jimena de la Frontera?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -261,7 +261,7 @@ El mercado inmobiliario de Sotogrande ofrece villas de alto standing desde €1M
                 { q: '¿Cuánto cuesta una villa en Sotogrande Alto?', a: 'Las villas en Sotogrande Alto oscilan entre €1.200.000 y €8.000.000 dependiendo del tamaño, vistas y amenidades. Una villa de 5 dormitorios con piscina y vistas al golf se sitúa típicamente entre €1.500.000 y €3.000.000. Las propiedades con spa privado o parcelas superiores a 2.000 m² alcanzan precios más elevados.' },
                 { q: '¿Qué colegios internacionales hay en Sotogrande?', a: 'El International School of Sotogrande (ISS) es un colegio IB World School que ofrece educación desde infantil hasta bachillerato internacional en inglés. Es uno de los factores clave que atrae a familias internacionales a la zona. También hay acceso al colegio británico de San Roque y opciones en Gibraltar a 25 minutos.' },
                 { q: '¿Es Sotogrande buena inversión inmobiliaria?', a: 'Sí. Sotogrande ha demostrado ser una inversión resiliente con revalorización media del 4-6% anual en la última década. La demanda internacional estable, la oferta limitada de suelo urbanizable y la calidad del entorno deportivo y educativo sostienen los precios incluso en periodos de incertidumbre económica.' },
-                { q: '¿Puede un extranjero comprar propiedad en Sotogrande?', a: 'Sí, no hay restricciones para compradores extranjeros en España. Ciudadanos de la UE y no-UE pueden comprar libremente. Azimut Property gestiona todo el proceso: solicitud de NIE, due diligence, escritura notarial y asesoramiento fiscal.' }
+                { q: '¿Puede un extranjero comprar propiedad en Sotogrande?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -293,7 +293,7 @@ En Azimut Property seleccionamos activos en toda la provincia de Almería, del c
                 { q: '¿Por qué es Almería más económica que el resto de Andalucía?', a: 'Almería partió de precios más bajos y su mercado se ha internacionalizado más tarde que la Costa del Sol. El resultado es un precio por metro cuadrado un 40-60% inferior al de Málaga para propiedades equivalentes, con un recorrido de revalorización superior a medida que crece la demanda extranjera.' },
                 { q: '¿Qué zonas de Almería son mejores para comprar?', a: 'El Levante almeriense (Vera, Mojácar y Garrucha) concentra la demanda costera de lujo y segunda residencia. El valle del Almanzora (Cuevas del Almanzora, Albox, Arboleas) es el gran foco de compradores británicos de interior. Cabo de Gata-Níjar es la referencia para propiedades en entorno natural protegido.' },
                 { q: '¿Es Almería una buena inversión inmobiliaria?', a: 'Sí. La combinación de precios bajos, clima excepcional, demanda internacional creciente y alta ocupación de alquiler vacacional en la costa convierte a Almería en uno de los mercados con mayor potencial de revalorización de España.' },
-                { q: '¿Puede un extranjero comprar una propiedad en Almería?', a: 'Sí, sin restricciones. Los compradores de la UE y de terceros países pueden adquirir libremente inmuebles en Almería. Azimut Property gestiona el NIE, la due diligence urbanística y rural y el cierre notarial para compradores internacionales.' }
+                { q: '¿Puede un extranjero comprar una propiedad en Almería?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -347,7 +347,7 @@ En Azimut Property ofrecemos propiedades seleccionadas en Mojácar Pueblo y Moj�
                 { q: '¿Cuánto cuesta una villa en Mojácar?', a: 'Las villas con piscina y vistas al mar en Mojácar oscilan habitualmente entre 350.000€ y 900.000€. Los apartamentos en Mojácar Playa parten de unos 120.000€ y las casas con encanto en Mojácar Pueblo se sitúan entre 180.000€ y 450.000€ según ubicación y estado.' },
                 { q: '¿Cuál es la diferencia entre Mojácar Pueblo y Mojácar Playa?', a: 'Mojácar Pueblo es el casco histórico en la colina, con casas blancas tradicionales y vistas panorámicas. Mojácar Playa es la franja costera, con 17 km de playa, paseo marítimo y propiedades modernas frente al mar. Están conectados y a pocos minutos en coche.' },
                 { q: '¿Es Mojácar buena inversión para alquiler?', a: 'Sí. La fuerte notoriedad turística de Mojácar y su larga temporada garantizan una demanda de alquiler vacacional muy alta, con ocupaciones elevadas en temporada y rentabilidades atractivas para el inversor.' },
-                { q: '¿Puede un extranjero comprar en Mojácar?', a: 'Sí, sin restricciones. Mojácar cuenta con una de las comunidades internacionales más consolidadas de Almería. Azimut Property gestiona el NIE, la due diligence y el cierre notarial para compradores extranjeros.' }
+                { q: '¿Puede un extranjero comprar en Mojácar?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -401,7 +401,7 @@ En Azimut Property ofrecemos propiedades seleccionadas en Garrucha, con acceso a
                 { q: '¿Cuánto cuesta un piso en Garrucha?', a: 'Los apartamentos en Garrucha parten de unos 100.000€, y los áticos y pisos en primera línea de paseo marítimo se sitúan habitualmente entre 180.000€ y 450.000€ según superficie, altura y vistas al mar.' },
                 { q: '¿Qué hace especial a Garrucha?', a: 'Garrucha combina puerto pesquero y deportivo, un largo paseo marítimo, gastronomía marinera —su gamba roja es famosa en toda España— y una vida de pueblo mediterráneo activa todo el año, algo poco frecuente en núcleos costeros de su tamaño.' },
                 { q: '¿Es Garrucha buena para alquiler vacacional?', a: 'Sí. Su vida de puerto, su paseo marítimo y su cercanía a Mojácar y Vera generan una demanda de alquiler vacacional muy alta, especialmente para propiedades en primera línea de mar.' },
-                { q: '¿Puede un extranjero comprar en Garrucha?', a: 'Sí, sin restricciones. Garrucha forma parte del Levante almeriense, con una comunidad internacional consolidada. Azimut Property gestiona el NIE, la due diligence y el cierre notarial para compradores extranjeros.' }
+                { q: '¿Puede un extranjero comprar en Garrucha?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -453,7 +453,7 @@ En Azimut Property ofrecemos propiedades seleccionadas en Carboneras, con asesor
                 { q: '¿Cuánto cuesta un apartamento en Carboneras?', a: 'Los apartamentos en Carboneras parten de unos 100.000€-150.000€, y las villas o casas con vistas al mar se sitúan habitualmente entre 200.000€ y 500.000€ según ubicación, superficie y proximidad a la playa.' },
                 { q: '¿Dónde está la Playa de los Muertos?', a: 'La Playa de los Muertos se encuentra en el término de Carboneras, junto al Parque Natural de Cabo de Gata-Níjar. Es una playa virgen de aguas cristalinas, repetidamente elegida entre las mejores de España.' },
                 { q: '¿Está Carboneras cerca de Mojácar?', a: 'Sí, Carboneras se encuentra a unos 20-25 minutos en coche de Mojácar, en pleno Levante almeriense, lo que permite combinar la tranquilidad marinera con los servicios de los núcleos turísticos vecinos.' },
-                { q: '¿Puede un extranjero comprar en Carboneras?', a: 'Sí, sin restricciones. Azimut Property gestiona el NIE, la due diligence y el cierre notarial para compradores internacionales.' }
+                { q: '¿Puede un extranjero comprar en Carboneras?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -478,7 +478,7 @@ En Azimut Property seleccionamos propiedades en Roquetas de Mar, con acceso a op
                 { q: '¿Cuánto cuesta un piso en Roquetas de Mar?', a: 'Los apartamentos parten de unos 90.000€-140.000€, los áticos y pisos en primera línea se sitúan entre 150.000€ y 350.000€, y las villas en urbanizaciones de playa o golf oscilan entre 300.000€ y 700.000€ según ubicación y superficie.' },
                 { q: '¿Qué es Aguadulce?', a: 'Aguadulce es un núcleo de Roquetas de Mar con puerto deportivo, playa y paseo marítimo, muy demandado para segunda residencia por su marina y su proximidad a la capital de Almería.' },
                 { q: '¿Es Roquetas buena para alquiler vacacional?', a: 'Sí. Su condición de destino turístico consolidado, con playa, golf y servicios todo el año, garantiza una demanda de alquiler vacacional alta y un mercado muy líquido para el inversor.' },
-                { q: '¿Puede un extranjero comprar en Roquetas de Mar?', a: 'Sí, sin restricciones. Azimut Property gestiona el NIE, la due diligence y el cierre notarial para compradores internacionales.' }
+                { q: '¿Puede un extranjero comprar en Roquetas de Mar?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -507,7 +507,7 @@ En Azimut Property disponemos de propiedades en Albox y el valle del Almanzora, 
                 { q: '¿Cuánto cuesta una villa o cortijo en Albox?', a: 'Las villas con piscina y parcela parten de unos 120.000€-200.000€, y los cortijos con terreno se sitúan habitualmente entre 90.000€ y 300.000€ según superficie, estado y edificaciones. Es uno de los mercados más económicos del sureste español.' },
                 { q: '¿Por qué hay tantos británicos en Albox?', a: 'El valle del Almanzora atrajo desde hace décadas a compradores británicos por sus precios bajos, su clima y su tranquilidad. Hoy existe una comunidad muy consolidada, con servicios, comercios y asesoría orientados al residente internacional.' },
                 { q: '¿A qué distancia está Albox de la playa?', a: 'Albox está a unos 30-40 minutos en coche de las playas de Vera, Mojácar y Garrucha, y a poco más de una hora del aeropuerto de Almería, combinando vida de valle con acceso rápido a la costa.' },
-                { q: '¿Puede un extranjero comprar en Albox?', a: 'Sí, sin restricciones. Azimut Property gestiona el NIE, la due diligence y el cierre notarial para compradores internacionales.' }
+                { q: '¿Puede un extranjero comprar en Albox?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
@@ -532,7 +532,7 @@ En Azimut Property ofrecemos propiedades en Arboleas y el valle del Almanzora, c
                 { q: '¿Cuánto cuesta una casa con terreno en Arboleas?', a: 'Los cortijos y casas de campo con terreno parten de unos 90.000€, y las villas con piscina y parcela se sitúan habitualmente entre 130.000€ y 300.000€ según superficie, estado y ubicación en el valle.' },
                 { q: '¿Es Arboleas bueno para compradores británicos?', a: 'Sí. Arboleas cuenta con una de las comunidades británicas más asentadas del valle del Almanzora, con servicios y comercios orientados al residente internacional, lo que facilita mucho la integración y el día a día.' },
                 { q: '¿Qué tiene de especial el valle del Almanzora?', a: 'El río Almanzora aporta un paisaje verde y fértil poco habitual en Almería, con huerta y vida rural tranquila, a la vez que mantiene precios muy competitivos y buena conexión con la costa del Levante.' },
-                { q: '¿Puede un extranjero comprar en Arboleas?', a: 'Sí, sin restricciones. Azimut Property gestiona el NIE, la due diligence y el cierre notarial para compradores internacionales.' }
+                { q: '¿Puede un extranjero comprar en Arboleas?', a: 'En general, los compradores extranjeros pueden adquirir inmuebles en España. Según la ubicación de la finca y la situación del comprador, pueden aplicarse requisitos o autorizaciones adicionales. Conviene verificar el caso con la notaría o un abogado antes de firmar arras.' }
             ]
         },
 
