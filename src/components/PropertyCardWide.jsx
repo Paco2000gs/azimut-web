@@ -42,7 +42,7 @@ const PropertyCardWide = ({ property, priority = false }) => {
 
             <div className="card-details-container">
                 <div className="card-header">
-                    <h3 className="card-title">{property.id === 8 ? 'Los Hornillos · 154 ha' : propertyPath === '/property/finca-almonte-31' ? 'Dehesa con casa histórica en Almonte' : property.title}</h3>
+                    <h3 className="card-title">{property.id === 19 && Number(property.plot) === 482000 ? 'Finca ecuestre · 48,2 ha' : property.id === 8 ? 'Los Hornillos · 154 ha' : propertyPath === '/property/finca-almonte-31' ? 'Dehesa con casa histórica en Almonte' : property.title}</h3>
                     {(property.id === 8 || locationLine(property)) && (
                         <div className="card-location">
                             <MapPin size={16} aria-hidden="true" />

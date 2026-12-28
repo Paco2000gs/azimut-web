@@ -107,7 +107,10 @@ export function publicEstate(item) {
     const [image] = estatePhotos(item);
     if (!image) return item;
     // DE0359, dossier pp. 1, 2 and 13. Only correct the known legacy value.
-    const plot = item.id === 7 && Number(item.plot) === 700000 ? 70000 : item.plot;
+    let plot = item.plot;
+    if (item.id === 7 && Number(plot) === 700000) plot = 70000;
+    // DE0722, dossier p. 2. Legacy row stores 48 in the square-metre field.
+    if (item.id === 19 && Number(plot) === 48) plot = 482000;
     return { ...item, plot, image };
 }
 
